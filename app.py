@@ -246,20 +246,23 @@ prompt = ChatPromptTemplate.from_messages([
 
 chain = prompt | llm | StrOutputParser()
 
-GENERAL_HINTS = ("what is this", "about", "summar", "overview", "main topic", "topic of")
+GENERAL_HINTS = ("what is this", "what's this", "summar", "overview", "main topic", "key points")
 
 
 def get_context(question: str):
     q = question.lower()
     if any(h in q for h in GENERAL_HINTS):
-        # Overview questions: give the model the beginning of the document
+        # Overview questions: sample chunks evenly across the whole document
         # (similarity search works badly for "what is this about?")
-        docs = st.session_state.splits[:TOP_K]
+        splits = st.session_state.splits
+        n = min(10, len(splits))
+        step = max(1, len(splits) // n)
+        docs = splits[::step][:n]
     else:
         retriever = st.session_state.vectorstore.as_retriever(search_kwargs={"k": TOP_K})
         docs = retriever.invoke(question)
     sources = [
-        {"page": page_label(d), "snippet": d.page_content[:300].strip() + "…"}
+        {"page": page_label(d), "snippet": d.page_content[:300].strip() + ("…" if len(d.page_content) > 300 else "")}
         for d in docs
     ]
     return format_docs(docs), sources
