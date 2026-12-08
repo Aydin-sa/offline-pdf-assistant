@@ -2,7 +2,7 @@
 Offline PDF Assistant — chat with your PDFs fully locally (Streamlit + LangChain + Ollama).
 
 Author: Aydin Sasanian
-Date:   November 2026
+Date:  December 2026
 """
 
 import os
