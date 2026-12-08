@@ -177,9 +177,8 @@ with st.sidebar:
             "3. Your question retrieves the most relevant chunks.\n"
             "4. The local LLM answers using only those chunks."
         )
-    st.caption("Make sure Ollama is running: `ollama serve`")
     st.divider()
-    st.caption("Built by **Aydin Sasanian** · November 2026")
+    st.caption("Built by **Aydin Sasanian** · December 2026")
 
 
 # ---------------- Upload ----------------
