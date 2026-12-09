@@ -9,7 +9,7 @@ Built with [Streamlit](https://streamlit.io), [LangChain](https://www.langchain.
 2. The text is extracted (`PyPDFLoader`) and split into overlapping chunks (1000 chars, 200 overlap).
 3. Each chunk is embedded with `nomic-embed-text` and stored in a **Chroma** vector store (one collection per file, keyed by its hash).
 4. When you ask a question, the most relevant chunks (top 6) are retrieved and passed to **`llama3.2`** as context (RAG).
-5. Overview questions ("what is this about?", "summarize") use the beginning of the document instead of similarity search.
+5. Overview questions ("what is this about?", "summarize") sample chunks evenly across the whole document instead of using similarity search.
 6. Answers are streamed back and cite page numbers where useful.
 
 ## Requirements
